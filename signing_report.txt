@@ -1,0 +1,28 @@
+
+> Task :app:signingReport
+Variant: debug
+Config: debug
+Store: C:\Users\Toph\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F9:22:AC:E2:AC:B4:3B:D7:59:1B:92:BF:77:56:6F:7A
+SHA1: D9:9F:DF:89:3E:0F:85:45:99:21:D9:23:5C:55:1C:50:7C:E7:E5:0C
+SHA-256: 72:BE:AE:CD:E4:6D:F4:4B:E1:F4:1D:D3:E8:25:E0:99:70:F6:44:59:7C:B8:D4:C6:18:43:E0:62:8F:3A:C6:09
+Valid until: Tuesday, November 23, 2055
+----------
+Variant: release
+Config: null
+Store: null
+Alias: null
+----------
+Variant: debugAndroidTest
+Config: debug
+Store: C:\Users\Toph\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: F9:22:AC:E2:AC:B4:3B:D7:59:1B:92:BF:77:56:6F:7A
+SHA1: D9:9F:DF:89:3E:0F:85:45:99:21:D9:23:5C:55:1C:50:7C:E7:E5:0C
+SHA-256: 72:BE:AE:CD:E4:6D:F4:4B:E1:F4:1D:D3:E8:25:E0:99:70:F6:44:59:7C:B8:D4:C6:18:43:E0:62:8F:3A:C6:09
+Valid until: Tuesday, November 23, 2055
+----------
+
+BUILD SUCCESSFUL in 1s
+1 actionable task: 1 executed

@@ -133,21 +133,23 @@ class NicotineEngine(private val config: UserConfig) {
     }
 
     fun addEvent(event: NicotineEvent) {
+        // IMPLICIT TUNING:
+        // If user smokes/doses when we think their Cp is high, it means our Ke is too low.
+        // We tune it upwards to match their actual behavior (tolerance/metabolism).
+        val currentCp = calculateTotalCp(event.timestamp)
+        if (currentCp > HIGH_CP_THRESHOLD) {
+            currentKe += 0.01
+            if (currentKe > 0.6) currentKe = 0.6
+            println(">>> TUNER: High Cp ($currentCp) at dose time. Adjusted Ke to $currentKe")
+        }
+
         events.add(event)
         events.sortBy { it.timestamp }
     }
 
+    // Deprecated: Tuning is now implicit based on usage.
     fun addCraving(craving: CravingEvent) {
-        // Bayesian check upon craving entry
-        val predictedCp = calculateTotalCp(craving.timestamp)
-        
-        // If the model thinks we are high, but user is craving -> increase elimination rate
-        if (predictedCp > HIGH_CP_THRESHOLD) {
-            currentKe += 0.01
-            // SAFETY: Cap Ke to prevent runaway ratchet effect
-            if (currentKe > 0.6) currentKe = 0.6 
-            println(">>> TUNER: Craving at High Cp ($predictedCp). Adjusted Ke to $currentKe")
-        }
+        // No-op for now, or could log strictly for analytics without affecting physics
     }
 
     fun calculateTotalCp(atTime: LocalDateTime): Double {
