@@ -22,7 +22,8 @@ sealed class NicotineEvent(
     val timestamp: LocalDateTime,
     val doseMg: Double,
     val ka: Double, // Absorption rate
-    val lagMin: Long // Lag time in minutes
+    val lagMin: Long, // Lag time in minutes
+    val label: String // Display label for graphs
 )
 
 /**
@@ -36,7 +37,8 @@ class CombustionEvent(
     timestamp = timestamp,
     doseMg = 1.0, // Standardized assumption. NOTE: High variance in reality.
     ka = 12.0,
-    lagMin = 0
+    lagMin = 0,
+    label = "Cigarette"
 )
 
 /**
@@ -50,7 +52,8 @@ class BuccalEvent(
     timestamp = timestamp,
     doseMg = 4.0, // 4mg Lozenge
     ka = 1.5,
-    lagMin = 5
+    lagMin = 5,
+    label = "NRT (Lozenge)"
 )
 
 data class CravingEvent(
@@ -122,10 +125,12 @@ class NicotineEngine(private val config: UserConfig) {
     var currentKe: Double = config.initialKe
         private set
 
-    // Thresholds (ng/mL)
-    private val SAFETY_CEILING = 25.0
-    private val WITHDRAWAL_FLOOR = 10.0
-    private val HIGH_CP_THRESHOLD = 15.0
+    companion object {
+        // Thresholds (ng/mL)
+        const val SAFETY_CEILING = 25.0
+        const val WITHDRAWAL_FLOOR = 10.0
+        const val HIGH_CP_THRESHOLD = 15.0
+    }
 
     fun addEvent(event: NicotineEvent) {
         events.add(event)
