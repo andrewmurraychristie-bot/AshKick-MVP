@@ -51,7 +51,8 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     // implementation("com.google.android.gms:play-services-maps:18.2.0") // Removed for OSM
     implementation("com.google.android.gms:play-services-location:21.0.1") // Keep for FusedLocationProvider
-    implementation("org.osmdroid:osmdroid-android:6.1.18") // OpenStreetMap
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
+    implementation("androidx.work:work-runtime-ktx:2.9.0") // OpenStreetMap
 
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")

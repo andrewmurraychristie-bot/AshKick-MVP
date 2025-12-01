@@ -90,6 +90,19 @@ class MainActivity : AppCompatActivity() {
         checkLocationPermission()
         setupButtons()
         loadEvents()
+        scheduleBackgroundWork()
+    }
+
+    private fun scheduleBackgroundWork() {
+        val workRequest = androidx.work.PeriodicWorkRequestBuilder<com.example.ashkicker.worker.SimulationWorker>(
+            15, java.util.concurrent.TimeUnit.MINUTES
+        ).build()
+
+        androidx.work.WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "AshkickerSimulation",
+            androidx.work.ExistingPeriodicWorkPolicy.KEEP,
+            workRequest
+        )
     }
 
     override fun onResume() {
@@ -153,6 +166,8 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     // Draw Heatmap
+                    val geofenceList = mutableListOf<com.google.android.gms.location.Geofence>()
+                    
                     for ((key, count) in grid) {
                         val lat = key.first / precision
                         val lon = key.second / precision
@@ -162,7 +177,16 @@ class MainActivity : AppCompatActivity() {
                         circle.points = org.osmdroid.views.overlay.Polygon.pointsAsCircle(point, 3.0) // 3m radius for room-level detail
                         
                         val color = when {
-                            count >= 5 -> android.graphics.Color.parseColor("#99FF0000") // Red (High)
+                            count >= 5 -> {
+                                // Add to Geofence List (High Risk)
+                                geofenceList.add(com.google.android.gms.location.Geofence.Builder()
+                                    .setRequestId("hotspot_${key.first}_${key.second}")
+                                    .setCircularRegion(lat, lon, 50f) // 50m radius for geofence
+                                    .setExpirationDuration(com.google.android.gms.location.Geofence.NEVER_EXPIRE)
+                                    .setTransitionTypes(com.google.android.gms.location.Geofence.GEOFENCE_TRANSITION_ENTER)
+                                    .build())
+                                android.graphics.Color.parseColor("#99FF0000") // Red (High)
+                            }
                             count >= 3 -> android.graphics.Color.parseColor("#99FF9800") // Orange (Med)
                             count >= 2 -> android.graphics.Color.parseColor("#99FFEB3B") // Yellow (Low)
                             else -> android.graphics.Color.parseColor("#994CAF50")       // Green (Single)
@@ -174,6 +198,7 @@ class MainActivity : AppCompatActivity() {
                     }
                     
                     map.invalidate() // Refresh map
+                    updateGeofences(geofenceList)
                 } else {
                      // Initial Data if empty
                     engine.addEvent(CombustionEvent("smoke_init", startTime))
@@ -181,6 +206,31 @@ class MainActivity : AppCompatActivity() {
                 updateUI()
             }
         }
+    }
+
+    private fun updateGeofences(geofences: List<com.google.android.gms.location.Geofence>) {
+        if (geofences.isEmpty()) return
+        
+        if (androidx.core.app.ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            return
+        }
+
+        val geofencingClient = com.google.android.gms.location.LocationServices.getGeofencingClient(this)
+        val geofencingRequest = com.google.android.gms.location.GeofencingRequest.Builder()
+            .setInitialTrigger(com.google.android.gms.location.GeofencingRequest.INITIAL_TRIGGER_ENTER)
+            .addGeofences(geofences)
+            .build()
+
+        val intent = android.content.Intent(this, com.example.ashkicker.geofence.GeofenceBroadcastReceiver::class.java)
+        val pendingIntent = android.app.PendingIntent.getBroadcast(this, 0, intent, android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_MUTABLE)
+
+        geofencingClient.addGeofences(geofencingRequest, pendingIntent)
+            .addOnSuccessListener { 
+                // Geofences added
+            }
+            .addOnFailureListener {
+                // Failed to add geofences
+            }
     }
 
     private fun checkLocationPermission() {
