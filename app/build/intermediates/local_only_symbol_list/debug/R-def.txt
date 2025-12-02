@@ -42,3 +42,4 @@ string app_name
 style Theme.AshKicker
 xml backup_rules
 xml data_extraction_rules
+xml widget_info

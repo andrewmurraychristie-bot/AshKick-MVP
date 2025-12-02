@@ -12,6 +12,10 @@
         "source": "com.example.ashkicker.app-main-6:/drawable/ic_launcher.xml"
     },
     {
+        "merged": "com.example.ashkicker.app-merged_res-4:/xml_widget_info.xml.flat",
+        "source": "com.example.ashkicker.app-main-6:/xml/widget_info.xml"
+    },
+    {
         "merged": "com.example.ashkicker.app-merged_res-4:/xml_backup_rules.xml.flat",
         "source": "com.example.ashkicker.app-main-6:/xml/backup_rules.xml"
     },

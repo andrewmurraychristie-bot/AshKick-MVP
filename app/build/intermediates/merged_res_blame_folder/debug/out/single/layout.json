@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.ashkicker.app-mergeDebugResources-3:/layout/item_event_log.xml",
+        "source": "com.example.ashkicker.app-main-6:/layout/item_event_log.xml"
+    },
+    {
+        "merged": "com.example.ashkicker.app-mergeDebugResources-3:/layout/activity_main.xml",
+        "source": "com.example.ashkicker.app-main-6:/layout/activity_main.xml"
+    }
+]

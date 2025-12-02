@@ -5,9 +5,19 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [EventEntity::class], version = 1)
+@Database(
+    entities = [
+        EventEntity::class,
+        UserBioProfile::class,
+        EventLog::class,
+        SpatioTemporalCluster::class
+    ], 
+    version = 3
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun eventDao(): EventDao
+    abstract fun eventLogDao(): EventLogDao
+    abstract fun bioProfileDao(): UserBioProfileDao
 
     companion object {
         @Volatile
@@ -19,7 +29,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "ashkicker_database"
-                ).build()
+                )
+                .fallbackToDestructiveMigration()
+                .build()
                 INSTANCE = instance
                 instance
             }

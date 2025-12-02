@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ashkicker.core.PharmacokineticEngineTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2025-12-01T23:07:41" hostname="LAPTOP-HRAI09UV" time="0.007">
+  <properties/>
+  <testcase name="bateman function returns 0 at time 0" classname="com.example.ashkicker.core.PharmacokineticEngineTest" time="0.004"/>
+  <testcase name="bateman function returns 0 for 0 dose" classname="com.example.ashkicker.core.PharmacokineticEngineTest" time="0.001"/>
+  <testcase name="bateman function rises then falls" classname="com.example.ashkicker.core.PharmacokineticEngineTest" time="0.0"/>
+  <testcase name="bateman function handles NRT slower absorption" classname="com.example.ashkicker.core.PharmacokineticEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

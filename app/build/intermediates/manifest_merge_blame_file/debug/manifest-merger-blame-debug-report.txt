@@ -2,7 +2,7 @@
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.example.ashkicker"
 4    android:versionCode="1"
-5    android:versionName="1.0" >
+5    android:versionName="1.14" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
@@ -20,387 +20,520 @@
 14    <uses-permission android:name="android.permission.INTERNET" />
 14-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:8:5-67
 14-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:8:22-64
-15    <uses-permission android:name="android.permission.WAKE_LOCK" />
-15-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:5-68
-15-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:22-65
-16    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-16-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:24:5-79
-16-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:24:22-76
-17    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-17-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:5-81
-17-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:22-78
-18    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-18-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:26:5-77
-18-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:26:22-74
-19
-20    <permission
-20-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\b28941382d16a92bbd164a96d15f97d1\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
-21        android:name="com.example.ashkicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-21-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\b28941382d16a92bbd164a96d15f97d1\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
-22        android:protectionLevel="signature" />
-22-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\b28941382d16a92bbd164a96d15f97d1\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
-23
-24    <uses-permission android:name="com.example.ashkicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-24-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\b28941382d16a92bbd164a96d15f97d1\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
-24-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\b28941382d16a92bbd164a96d15f97d1\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
-25
-26    <supports-screens
-26-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:9:5-12:40
-27        android:anyDensity="true"
-27-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:10:9-34
-28        android:largeScreens="true"
-28-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:11:9-36
-29        android:normalScreens="true" />
-29-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:12:9-37
-30
-31    <uses-feature
-31-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:14:5-16:36
-32        android:name="android.hardware.location.network"
-32-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:15:9-57
-33        android:required="false" />
-33-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:16:9-33
+15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+15-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:9:5-77
+15-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:9:22-74
+16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+16-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:10:5-77
+16-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:10:22-74
+17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+17-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:11:5-86
+17-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:11:22-83
+18    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+18-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:12:5-79
+18-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:12:22-76
+19    <uses-permission android:name="android.permission.WAKE_LOCK" />
+19-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:5-68
+19-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:23:22-65
+20    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+20-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:24:5-79
+20-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:24:22-76
+21    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+21-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:5-81
+21-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:25:22-78
+22
+23    <permission
+23-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\9a4745a5eb9d99fe0e5c79aa7ac04288\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+24        android:name="com.example.ashkicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+24-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\9a4745a5eb9d99fe0e5c79aa7ac04288\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+25        android:protectionLevel="signature" />
+25-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\9a4745a5eb9d99fe0e5c79aa7ac04288\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+26
+27    <uses-permission android:name="com.example.ashkicker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+27-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\9a4745a5eb9d99fe0e5c79aa7ac04288\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+27-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\9a4745a5eb9d99fe0e5c79aa7ac04288\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+28
+29    <supports-screens
+29-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:9:5-12:40
+30        android:anyDensity="true"
+30-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:10:9-34
+31        android:largeScreens="true"
+31-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:11:9-36
+32        android:normalScreens="true" />
+32-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:12:9-37
+33
 34    <uses-feature
-34-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:17:5-19:36
-35        android:name="android.hardware.location.gps"
-35-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:18:9-53
+34-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:14:5-16:36
+35        android:name="android.hardware.location.network"
+35-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:15:9-57
 36        android:required="false" />
-36-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:19:9-33
+36-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:16:9-33
 37    <uses-feature
-37-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:20:5-22:36
-38        android:name="android.hardware.telephony"
-38-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:21:9-50
+37-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:17:5-19:36
+38        android:name="android.hardware.location.gps"
+38-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:18:9-53
 39        android:required="false" />
-39-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:22:9-33
+39-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:19:9-33
 40    <uses-feature
-40-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:23:5-25:36
-41        android:name="android.hardware.wifi"
-41-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:24:9-45
+40-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:20:5-22:36
+41        android:name="android.hardware.telephony"
+41-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:21:9-50
 42        android:required="false" />
-42-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\0b04c304457c4380b85dfb81746fcc6b\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:25:9-33
-43
-44    <application
-44-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:10:5-31:19
-45        android:allowBackup="true"
-45-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:11:9-35
-46        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-46-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\b28941382d16a92bbd164a96d15f97d1\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
-47        android:dataExtractionRules="@xml/data_extraction_rules"
-47-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:12:9-65
-48        android:debuggable="true"
-49        android:extractNativeLibs="false"
-50        android:fullBackupContent="@xml/backup_rules"
-50-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:13:9-54
-51        android:icon="@drawable/ic_launcher"
-51-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:14:9-45
-52        android:label="@string/app_name"
-52-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:15:9-41
-53        android:roundIcon="@drawable/ic_launcher"
-53-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:16:9-50
-54        android:supportsRtl="true"
-54-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:17:9-35
-55        android:theme="@style/Theme.AshKicker" >
-55-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:18:9-47
-56        <activity
-56-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:21:9-28:20
-57            android:name="com.example.ashkicker.MainActivity"
-57-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:22:13-41
-58            android:exported="true" >
-58-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:23:13-36
-59            <intent-filter>
-59-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:24:13-27:29
-60                <action android:name="android.intent.action.MAIN" />
-60-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:25:17-69
-60-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:25:25-66
-61
-62                <category android:name="android.intent.category.LAUNCHER" />
-62-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:26:17-77
-62-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:26:27-74
-63            </intent-filter>
-64        </activity>
+42-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:22:9-33
+43    <uses-feature
+43-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:23:5-25:36
+44        android:name="android.hardware.wifi"
+44-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:24:9-45
+45        android:required="false" />
+45-->[org.osmdroid:osmdroid-android:6.1.18] C:\Users\Toph\.gradle\caches\transforms-4\e82fd5ca870e6bc96a2a1d0ca51b01b5\transformed\osmdroid-android-6.1.18\AndroidManifest.xml:25:9-33
+46
+47    <application
+47-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:14:5-53:19
+48        android:name="com.example.ashkicker.BioPacerApp"
+48-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:15:9-36
+49        android:allowBackup="true"
+49-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:16:9-35
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.12.0] C:\Users\Toph\.gradle\caches\transforms-4\9a4745a5eb9d99fe0e5c79aa7ac04288\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+51        android:dataExtractionRules="@xml/data_extraction_rules"
+51-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:17:9-65
+52        android:debuggable="true"
+53        android:extractNativeLibs="false"
+54        android:fullBackupContent="@xml/backup_rules"
+54-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:18:9-54
+55        android:icon="@drawable/ic_launcher"
+55-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:19:9-45
+56        android:label="@string/app_name"
+56-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:20:9-41
+57        android:roundIcon="@drawable/ic_launcher"
+57-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:21:9-50
+58        android:supportsRtl="true"
+58-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:22:9-35
+59        android:theme="@style/Theme.AshKicker" >
+59-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:23:9-47
+60        <activity
+60-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:26:9-33:20
+61            android:name="com.example.ashkicker.MainActivity"
+61-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:27:13-41
+62            android:exported="true" >
+62-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:28:13-36
+63            <intent-filter>
+63-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:29:13-32:29
+64                <action android:name="android.intent.action.MAIN" />
+64-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:30:17-69
+64-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:30:25-66
 65
-66        <receiver
-66-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:30:9-96
-67            android:name="com.example.ashkicker.geofence.GeofenceBroadcastReceiver"
-67-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:30:19-69
-68            android:exported="true" />
-68-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:30:70-93
+66                <category android:name="android.intent.category.LAUNCHER" />
+66-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:31:17-77
+66-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:31:27-74
+67            </intent-filter>
+68        </activity>
 69
-70        <provider
-70-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-71            android:name="androidx.startup.InitializationProvider"
-71-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-72            android:authorities="com.example.ashkicker.androidx-startup"
-72-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
-73            android:exported="false" >
-73-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
-74            <meta-data
-74-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-75                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-75-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
-76                android:value="androidx.startup" />
-76-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Toph\.gradle\caches\transforms-4\aaabb304fec17d460450165dc9c5873e\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
-77            <meta-data
-77-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:34:13-36:52
-78                android:name="androidx.work.WorkManagerInitializer"
-78-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:35:17-68
-79                android:value="androidx.startup" />
-79-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:36:17-49
-80            <meta-data
-80-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Toph\.gradle\caches\transforms-4\a115b1be096d19c98173cdd43c7d0791\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
-81                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-81-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Toph\.gradle\caches\transforms-4\a115b1be096d19c98173cdd43c7d0791\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
-82                android:value="androidx.startup" />
-82-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Toph\.gradle\caches\transforms-4\a115b1be096d19c98173cdd43c7d0791\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+70        <receiver
+70-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:35:9-96
+71            android:name="com.example.ashkicker.geofence.GeofenceBroadcastReceiver"
+71-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:35:19-69
+72            android:exported="true" />
+72-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:35:70-93
+73        <receiver
+73-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:36:9-96
+74            android:name="com.example.ashkicker.service.ActivityTransitionReceiver"
+74-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:36:19-69
+75            android:exported="true" />
+75-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:36:70-93
+76        <receiver
+76-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:38:9-47:20
+77            android:name="com.example.ashkicker.ui.widget.BioPacerWidgetReceiver"
+77-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:39:13-61
+78            android:exported="true" >
+78-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:40:13-36
+79            <intent-filter>
+79-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:41:13-43:29
+80                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+80-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:42:17-84
+80-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:42:25-81
+81            </intent-filter>
+82
 83            <meta-data
-83-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-84                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-84-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-85                android:value="androidx.startup" />
-85-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-86        </provider>
+83-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:44:13-46:55
+84                android:name="android.appwidget.provider"
+84-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:45:17-58
+85                android:resource="@xml/widget_info" />
+85-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:46:17-52
+86        </receiver>
 87
-88        <activity
-88-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\f119e99aef4b53426daa0fd090d1e342\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
-89            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-89-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\f119e99aef4b53426daa0fd090d1e342\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+88        <service
+88-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:49:9-52:40
+89            android:name="com.example.ashkicker.service.PacerService"
+89-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:50:13-49
 90            android:exported="false"
-90-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\f119e99aef4b53426daa0fd090d1e342\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
-91            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-91-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\f119e99aef4b53426daa0fd090d1e342\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+90-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:52:13-37
+91            android:foregroundServiceType="location" />
+91-->C:\Users\Toph\.gemini\antigravity\scratch\app\src\main\AndroidManifest.xml:51:13-53
 92
-93        <meta-data
-93-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\801d3188353023f8e566a0cfc4d35dd8\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
-94            android:name="com.google.android.gms.version"
-94-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\801d3188353023f8e566a0cfc4d35dd8\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
-95            android:value="@integer/google_play_services_version" />
-95-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\801d3188353023f8e566a0cfc4d35dd8\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
-96
-97        <service
-97-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:39:9-45:35
-98            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
-98-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:40:13-88
-99            android:directBootAware="false"
-99-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:41:13-44
-100            android:enabled="@bool/enable_system_alarm_service_default"
-100-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:42:13-72
-101            android:exported="false" />
-101-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:43:13-37
-102        <service
-102-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:46:9-52:35
-103            android:name="androidx.work.impl.background.systemjob.SystemJobService"
-103-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:47:13-84
-104            android:directBootAware="false"
-104-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:48:13-44
-105            android:enabled="@bool/enable_system_job_service_default"
-105-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:49:13-70
-106            android:exported="true"
-106-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:50:13-36
-107            android:permission="android.permission.BIND_JOB_SERVICE" />
-107-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:51:13-69
-108        <service
-108-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:53:9-59:35
-109            android:name="androidx.work.impl.foreground.SystemForegroundService"
-109-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:54:13-81
-110            android:directBootAware="false"
-110-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:55:13-44
-111            android:enabled="@bool/enable_system_foreground_service_default"
-111-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:56:13-77
-112            android:exported="false" />
-112-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:57:13-37
-113
-114        <receiver
-114-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:61:9-66:35
-115            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
-115-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:62:13-88
-116            android:directBootAware="false"
-116-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:63:13-44
-117            android:enabled="true"
-117-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:64:13-35
-118            android:exported="false" />
-118-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:65:13-37
-119        <receiver
-119-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:67:9-77:20
-120            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
-120-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:68:13-106
-121            android:directBootAware="false"
-121-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:69:13-44
-122            android:enabled="false"
-122-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:70:13-36
-123            android:exported="false" >
-123-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:71:13-37
-124            <intent-filter>
-124-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:73:13-76:29
-125                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
-125-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:17-87
-125-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:25-84
-126                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
-126-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:17-90
-126-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:25-87
-127            </intent-filter>
-128        </receiver>
-129        <receiver
-129-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:78:9-88:20
-130            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
-130-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:79:13-104
-131            android:directBootAware="false"
-131-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:80:13-44
-132            android:enabled="false"
-132-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:81:13-36
-133            android:exported="false" >
-133-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:82:13-37
-134            <intent-filter>
-134-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:84:13-87:29
-135                <action android:name="android.intent.action.BATTERY_OKAY" />
-135-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:17-77
-135-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:25-74
-136                <action android:name="android.intent.action.BATTERY_LOW" />
-136-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:17-76
-136-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:25-73
-137            </intent-filter>
-138        </receiver>
-139        <receiver
-139-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:89:9-99:20
-140            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
-140-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:90:13-104
-141            android:directBootAware="false"
-141-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:91:13-44
-142            android:enabled="false"
-142-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:92:13-36
-143            android:exported="false" >
-143-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:93:13-37
-144            <intent-filter>
-144-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:95:13-98:29
-145                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
-145-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:17-83
-145-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:25-80
-146                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
-146-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:17-82
-146-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:25-79
-147            </intent-filter>
-148        </receiver>
-149        <receiver
-149-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:100:9-109:20
-150            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
-150-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:101:13-103
-151            android:directBootAware="false"
-151-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:102:13-44
-152            android:enabled="false"
-152-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:103:13-36
-153            android:exported="false" >
-153-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:104:13-37
-154            <intent-filter>
-154-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:106:13-108:29
-155                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-155-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:17-79
-155-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:25-76
-156            </intent-filter>
-157        </receiver>
-158        <receiver
-158-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:110:9-121:20
-159            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
-159-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:111:13-88
+93        <activity
+93-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:23:9-27:40
+94            android:name="androidx.glance.appwidget.action.ActionTrampolineActivity"
+94-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:24:13-85
+95            android:enabled="true"
+95-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:25:13-35
+96            android:excludeFromRecents="true"
+96-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:26:13-46
+97            android:exported="false" />
+97-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:27:13-37
+98        <activity
+98-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:28:9-35:81
+99            android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
+99-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:29:13-94
+100            android:enabled="true"
+100-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:30:13-35
+101            android:exported="false"
+101-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:31:13-37
+102            android:launchMode="singleInstance"
+102-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:32:13-48
+103            android:noHistory="true"
+103-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:33:13-37
+104            android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline"
+104-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:34:13-91
+105            android:theme="@style/Widget.Glance.AppWidget.CallbackTrampoline" />
+105-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:35:13-78
+106
+107        <receiver
+107-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:37:9-40:40
+108            android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver"
+108-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:38:13-92
+109            android:enabled="true"
+109-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:39:13-35
+110            android:exported="false" />
+110-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:40:13-37
+111        <receiver
+111-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:41:9-48:20
+112            android:name="androidx.glance.appwidget.MyPackageReplacedReceiver"
+112-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:42:13-79
+113            android:enabled="true"
+113-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:43:13-35
+114            android:exported="false" >
+114-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:44:13-37
+115            <intent-filter>
+115-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:45:13-47:29
+116                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+116-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:46:17-84
+116-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:46:25-81
+117            </intent-filter>
+118        </receiver>
+119
+120        <service
+120-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:50:9-53:72
+121            android:name="androidx.glance.appwidget.GlanceRemoteViewsService"
+121-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:51:13-78
+122            android:exported="true"
+122-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:52:13-36
+123            android:permission="android.permission.BIND_REMOTEVIEWS" />
+123-->[androidx.glance:glance-appwidget:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\64f2acda118f3984076dabbc91317626\transformed\glance-appwidget-1.0.0\AndroidManifest.xml:53:13-69
+124
+125        <activity
+125-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\1e6ba1f62d05216912dbf13e069f2f31\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
+126            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+126-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\1e6ba1f62d05216912dbf13e069f2f31\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+127            android:exported="false"
+127-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\1e6ba1f62d05216912dbf13e069f2f31\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
+128            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+128-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\1e6ba1f62d05216912dbf13e069f2f31\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+129
+130        <service
+130-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\99011c60f757d0370e8d7d4baa99e764\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+131            android:name="androidx.room.MultiInstanceInvalidationService"
+131-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\99011c60f757d0370e8d7d4baa99e764\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+132            android:directBootAware="true"
+132-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\99011c60f757d0370e8d7d4baa99e764\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+133            android:exported="false" />
+133-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\99011c60f757d0370e8d7d4baa99e764\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+134
+135        <provider
+135-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:29:9-37:20
+136            android:name="androidx.startup.InitializationProvider"
+136-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:30:13-67
+137            android:authorities="com.example.ashkicker.androidx-startup"
+137-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:31:13-68
+138            android:exported="false" >
+138-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:32:13-37
+139            <meta-data
+139-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:34:13-36:52
+140                android:name="androidx.work.WorkManagerInitializer"
+140-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:35:17-68
+141                android:value="androidx.startup" />
+141-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:36:17-49
+142            <meta-data
+142-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\8bc6812a35e62c796ba393d22fcead4b\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+143                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+143-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\8bc6812a35e62c796ba393d22fcead4b\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+144                android:value="androidx.startup" />
+144-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\8bc6812a35e62c796ba393d22fcead4b\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+145            <meta-data
+145-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Toph\.gradle\caches\transforms-4\5fb9ec10acde775dd5461f3e396db837\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:29:13-31:52
+146                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+146-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Toph\.gradle\caches\transforms-4\5fb9ec10acde775dd5461f3e396db837\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:30:17-78
+147                android:value="androidx.startup" />
+147-->[androidx.lifecycle:lifecycle-process:2.7.0] C:\Users\Toph\.gradle\caches\transforms-4\5fb9ec10acde775dd5461f3e396db837\transformed\lifecycle-process-2.7.0\AndroidManifest.xml:31:17-49
+148            <meta-data
+148-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+149                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+149-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+150                android:value="androidx.startup" />
+150-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+151        </provider>
+152
+153        <service
+153-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:39:9-45:35
+154            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+154-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:40:13-88
+155            android:directBootAware="false"
+155-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:41:13-44
+156            android:enabled="@bool/enable_system_alarm_service_default"
+156-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:42:13-72
+157            android:exported="false" />
+157-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:43:13-37
+158        <service
+158-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:46:9-52:35
+159            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+159-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:47:13-84
 160            android:directBootAware="false"
-160-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:112:13-44
-161            android:enabled="false"
-161-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:113:13-36
-162            android:exported="false" >
-162-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:114:13-37
-163            <intent-filter>
-163-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:116:13-120:29
-164                <action android:name="android.intent.action.BOOT_COMPLETED" />
-164-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:17-79
-164-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:25-76
-165                <action android:name="android.intent.action.TIME_SET" />
-165-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:17-73
-165-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:25-70
-166                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-166-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:17-81
-166-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:25-78
-167            </intent-filter>
-168        </receiver>
-169        <receiver
-169-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:122:9-131:20
-170            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
-170-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:123:13-99
-171            android:directBootAware="false"
-171-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:124:13-44
-172            android:enabled="@bool/enable_system_alarm_service_default"
-172-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:125:13-72
-173            android:exported="false" >
-173-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:126:13-37
-174            <intent-filter>
-174-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:128:13-130:29
-175                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
-175-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:17-98
-175-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:25-95
-176            </intent-filter>
-177        </receiver>
-178        <receiver
-178-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:132:9-142:20
-179            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
-179-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:133:13-78
-180            android:directBootAware="false"
-180-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:134:13-44
-181            android:enabled="true"
-181-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:135:13-35
-182            android:exported="true"
-182-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:136:13-36
-183            android:permission="android.permission.DUMP" >
-183-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:137:13-57
-184            <intent-filter>
-184-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:139:13-141:29
-185                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
-185-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:17-88
-185-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\df2b62f9a6941cd6fcac9d1c0766886b\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:25-85
-186            </intent-filter>
-187        </receiver>
-188
-189        <service
-189-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\a4cad5c3801611500acaf6e2865f98cc\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-190            android:name="androidx.room.MultiInstanceInvalidationService"
-190-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\a4cad5c3801611500acaf6e2865f98cc\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-191            android:directBootAware="true"
-191-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\a4cad5c3801611500acaf6e2865f98cc\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-192            android:exported="false" />
-192-->[androidx.room:room-runtime:2.6.1] C:\Users\Toph\.gradle\caches\transforms-4\a4cad5c3801611500acaf6e2865f98cc\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-193
-194        <receiver
-194-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-195            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-195-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-196            android:directBootAware="false"
-196-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-197            android:enabled="true"
-197-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-198            android:exported="true"
-198-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-199            android:permission="android.permission.DUMP" >
-199-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+160-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:48:13-44
+161            android:enabled="@bool/enable_system_job_service_default"
+161-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:49:13-70
+162            android:exported="true"
+162-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:50:13-36
+163            android:permission="android.permission.BIND_JOB_SERVICE" />
+163-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:51:13-69
+164        <service
+164-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:53:9-59:35
+165            android:name="androidx.work.impl.foreground.SystemForegroundService"
+165-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:54:13-81
+166            android:directBootAware="false"
+166-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:55:13-44
+167            android:enabled="@bool/enable_system_foreground_service_default"
+167-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:56:13-77
+168            android:exported="false" />
+168-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:57:13-37
+169
+170        <receiver
+170-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:61:9-66:35
+171            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+171-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:62:13-88
+172            android:directBootAware="false"
+172-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:63:13-44
+173            android:enabled="true"
+173-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:64:13-35
+174            android:exported="false" />
+174-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:65:13-37
+175        <receiver
+175-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:67:9-77:20
+176            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+176-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:68:13-106
+177            android:directBootAware="false"
+177-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:69:13-44
+178            android:enabled="false"
+178-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:70:13-36
+179            android:exported="false" >
+179-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:71:13-37
+180            <intent-filter>
+180-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:73:13-76:29
+181                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+181-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:17-87
+181-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:74:25-84
+182                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+182-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:17-90
+182-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:75:25-87
+183            </intent-filter>
+184        </receiver>
+185        <receiver
+185-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:78:9-88:20
+186            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+186-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:79:13-104
+187            android:directBootAware="false"
+187-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:80:13-44
+188            android:enabled="false"
+188-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:81:13-36
+189            android:exported="false" >
+189-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:82:13-37
+190            <intent-filter>
+190-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:84:13-87:29
+191                <action android:name="android.intent.action.BATTERY_OKAY" />
+191-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:17-77
+191-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:85:25-74
+192                <action android:name="android.intent.action.BATTERY_LOW" />
+192-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:17-76
+192-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:86:25-73
+193            </intent-filter>
+194        </receiver>
+195        <receiver
+195-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:89:9-99:20
+196            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+196-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:90:13-104
+197            android:directBootAware="false"
+197-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:91:13-44
+198            android:enabled="false"
+198-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:92:13-36
+199            android:exported="false" >
+199-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:93:13-37
 200            <intent-filter>
-200-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-201                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-201-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-201-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-202            </intent-filter>
-203            <intent-filter>
-203-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-204                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-204-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-204-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-205            </intent-filter>
-206            <intent-filter>
-206-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-207                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-207-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-207-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-208            </intent-filter>
-209            <intent-filter>
-209-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-210                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-210-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-210-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\0a4ce01b44445bbc31d2d97964ba99fe\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-211            </intent-filter>
-212        </receiver>
-213    </application>
-214
-215</manifest>
+200-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:95:13-98:29
+201                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+201-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:17-83
+201-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:96:25-80
+202                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+202-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:17-82
+202-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:97:25-79
+203            </intent-filter>
+204        </receiver>
+205        <receiver
+205-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:100:9-109:20
+206            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+206-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:101:13-103
+207            android:directBootAware="false"
+207-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:102:13-44
+208            android:enabled="false"
+208-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:103:13-36
+209            android:exported="false" >
+209-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:104:13-37
+210            <intent-filter>
+210-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:106:13-108:29
+211                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+211-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:17-79
+211-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:107:25-76
+212            </intent-filter>
+213        </receiver>
+214        <receiver
+214-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:110:9-121:20
+215            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+215-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:111:13-88
+216            android:directBootAware="false"
+216-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:112:13-44
+217            android:enabled="false"
+217-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:113:13-36
+218            android:exported="false" >
+218-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:114:13-37
+219            <intent-filter>
+219-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:116:13-120:29
+220                <action android:name="android.intent.action.BOOT_COMPLETED" />
+220-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:17-79
+220-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:117:25-76
+221                <action android:name="android.intent.action.TIME_SET" />
+221-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:17-73
+221-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:118:25-70
+222                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+222-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:17-81
+222-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:119:25-78
+223            </intent-filter>
+224        </receiver>
+225        <receiver
+225-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:122:9-131:20
+226            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+226-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:123:13-99
+227            android:directBootAware="false"
+227-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:124:13-44
+228            android:enabled="@bool/enable_system_alarm_service_default"
+228-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:125:13-72
+229            android:exported="false" >
+229-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:126:13-37
+230            <intent-filter>
+230-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:128:13-130:29
+231                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+231-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:17-98
+231-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:129:25-95
+232            </intent-filter>
+233        </receiver>
+234        <receiver
+234-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:132:9-142:20
+235            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+235-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:133:13-78
+236            android:directBootAware="false"
+236-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:134:13-44
+237            android:enabled="true"
+237-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:135:13-35
+238            android:exported="true"
+238-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:136:13-36
+239            android:permission="android.permission.DUMP" >
+239-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:137:13-57
+240            <intent-filter>
+240-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:139:13-141:29
+241                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+241-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:17-88
+241-->[androidx.work:work-runtime:2.9.0] C:\Users\Toph\.gradle\caches\transforms-4\cfba648908a08d2bd55135905c7c0080\transformed\work-runtime-2.9.0\AndroidManifest.xml:140:25-85
+242            </intent-filter>
+243        </receiver>
+244
+245        <activity
+245-->[androidx.compose.ui:ui-tooling-android:1.6.1] C:\Users\Toph\.gradle\caches\transforms-4\9bbb2771faa9b98cfa1e132edcd02b1a\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+246            android:name="androidx.compose.ui.tooling.PreviewActivity"
+246-->[androidx.compose.ui:ui-tooling-android:1.6.1] C:\Users\Toph\.gradle\caches\transforms-4\9bbb2771faa9b98cfa1e132edcd02b1a\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+247            android:exported="true" />
+247-->[androidx.compose.ui:ui-tooling-android:1.6.1] C:\Users\Toph\.gradle\caches\transforms-4\9bbb2771faa9b98cfa1e132edcd02b1a\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+248
+249        <uses-library
+249-->[androidx.window:window:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\0e61dbba36a838720374fbf40582c563\transformed\window-1.0.0\AndroidManifest.xml:25:9-27:40
+250            android:name="androidx.window.extensions"
+250-->[androidx.window:window:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\0e61dbba36a838720374fbf40582c563\transformed\window-1.0.0\AndroidManifest.xml:26:13-54
+251            android:required="false" />
+251-->[androidx.window:window:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\0e61dbba36a838720374fbf40582c563\transformed\window-1.0.0\AndroidManifest.xml:27:13-37
+252        <uses-library
+252-->[androidx.window:window:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\0e61dbba36a838720374fbf40582c563\transformed\window-1.0.0\AndroidManifest.xml:28:9-30:40
+253            android:name="androidx.window.sidecar"
+253-->[androidx.window:window:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\0e61dbba36a838720374fbf40582c563\transformed\window-1.0.0\AndroidManifest.xml:29:13-51
+254            android:required="false" />
+254-->[androidx.window:window:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\0e61dbba36a838720374fbf40582c563\transformed\window-1.0.0\AndroidManifest.xml:30:13-37
+255
+256        <meta-data
+256-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\2fdae898ed85129090ee9ff146da1461\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+257            android:name="com.google.android.gms.version"
+257-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\2fdae898ed85129090ee9ff146da1461\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+258            android:value="@integer/google_play_services_version" />
+258-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Toph\.gradle\caches\transforms-4\2fdae898ed85129090ee9ff146da1461\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+259
+260        <service
+260-->[androidx.core:core-remoteviews:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\db91a4901e86073792ba59ec23a30a17\transformed\core-remoteviews-1.0.0\AndroidManifest.xml:24:9-27:63
+261            android:name="androidx.core.widget.RemoteViewsCompatService"
+261-->[androidx.core:core-remoteviews:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\db91a4901e86073792ba59ec23a30a17\transformed\core-remoteviews-1.0.0\AndroidManifest.xml:25:13-73
+262            android:permission="android.permission.BIND_REMOTEVIEWS" />
+262-->[androidx.core:core-remoteviews:1.0.0] C:\Users\Toph\.gradle\caches\transforms-4\db91a4901e86073792ba59ec23a30a17\transformed\core-remoteviews-1.0.0\AndroidManifest.xml:26:13-69
+263
+264        <receiver
+264-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+265            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+265-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+266            android:directBootAware="false"
+266-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+267            android:enabled="true"
+267-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+268            android:exported="true"
+268-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+269            android:permission="android.permission.DUMP" >
+269-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+270            <intent-filter>
+270-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+271                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+271-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+271-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+272            </intent-filter>
+273            <intent-filter>
+273-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+274                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+274-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+274-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+275            </intent-filter>
+276            <intent-filter>
+276-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+277                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+277-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+277-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+278            </intent-filter>
+279            <intent-filter>
+279-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+280                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+280-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+280-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Toph\.gradle\caches\transforms-4\6ec4794b7d0e10406d5e276d672ee35f\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+281            </intent-filter>
+282        </receiver>
+283    </application>
+284
+285</manifest>

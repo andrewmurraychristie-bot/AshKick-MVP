@@ -1,0 +1,1 @@
+{"className":"com.example.ashkicker.service.Hilt_ActivityTransitionReceiver","classAnnotations":["dagger.hilt.android.internal.OnReceiveBytecodeInjectionMarker"],"interfaces":[],"superClasses":["android.content.BroadcastReceiver","java.lang.Object"]}
