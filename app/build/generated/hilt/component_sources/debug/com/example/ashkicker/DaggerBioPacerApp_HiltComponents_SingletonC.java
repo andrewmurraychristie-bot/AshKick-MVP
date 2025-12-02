@@ -398,15 +398,15 @@ public final class DaggerBioPacerApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_example_ashkicker_ui_MainViewModel = "com.example.ashkicker.ui.MainViewModel";
-
       static String com_example_ashkicker_ui_SetupViewModel = "com.example.ashkicker.ui.SetupViewModel";
 
-      @KeepFieldType
-      MainViewModel com_example_ashkicker_ui_MainViewModel2;
+      static String com_example_ashkicker_ui_MainViewModel = "com.example.ashkicker.ui.MainViewModel";
 
       @KeepFieldType
       SetupViewModel com_example_ashkicker_ui_SetupViewModel2;
+
+      @KeepFieldType
+      MainViewModel com_example_ashkicker_ui_MainViewModel2;
     }
   }
 
@@ -457,6 +457,7 @@ public final class DaggerBioPacerApp_HiltComponents_SingletonC {
       MainViewModel_MembersInjector.injectEngine(instance, new PharmacokineticEngine());
       MainViewModel_MembersInjector.injectProtocol(instance, new ProtocolEnforcer());
       MainViewModel_MembersInjector.injectDataSeeder(instance, dataSeeder());
+      MainViewModel_MembersInjector.injectHotspotManager(instance, singletonCImpl.hotspotManagerProvider.get());
       return instance;
     }
 

@@ -22,8 +22,12 @@ class HotspotManager @Inject constructor(
     private val geofencingClient = LocationServices.getGeofencingClient(context)
     private val clusterer = DBSCANClusterer(epsilonMeters = 50.0, minPoints = 3)
 
-    @SuppressLint("MissingPermission")
     suspend fun refreshHotspots() {
+        if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            android.util.Log.w("HotspotManager", "Missing location permission, skipping hotspot refresh")
+            return
+        }
+
         val events = database.eventLogDao().getAllEvents().first()
         val clusters = clusterer.cluster(events)
         
@@ -48,12 +52,21 @@ class HotspotManager @Inject constructor(
             context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        geofencingClient.addGeofences(geofencingRequest, pendingIntent)
-            .addOnSuccessListener { 
-                android.util.Log.d("HotspotManager", "Registered ${geofenceList.size} hotspots") 
-            }
-            .addOnFailureListener { e -> 
-                android.util.Log.e("HotspotManager", "Failed to register hotspots", e) 
-            }
+        try {
+            geofencingClient.addGeofences(geofencingRequest, pendingIntent)
+                .addOnSuccessListener { 
+                    android.util.Log.d("HotspotManager", "Registered ${geofenceList.size} hotspots") 
+                }
+                .addOnFailureListener { e -> 
+                    android.util.Log.e("HotspotManager", "Failed to register hotspots", e) 
+                }
+        } catch (e: SecurityException) {
+            android.util.Log.e("HotspotManager", "SecurityException adding geofences", e)
+        }
+    }
+
+    suspend fun getClusters(): List<com.example.ashkicker.core.Cluster> {
+        val events = database.eventLogDao().getAllEvents().first()
+        return clusterer.cluster(events)
     }
 }

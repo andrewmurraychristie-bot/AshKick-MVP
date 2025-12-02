@@ -18,6 +18,7 @@ fun HomeScreen(
     viewModel: MainViewModel = viewModel()
 ) {
     val events by viewModel.events.collectAsState(initial = emptyList())
+    val clusters by viewModel.clusters.collectAsState()
     val currentCp by viewModel.currentCp.collectAsState()
     var showLogs by remember { mutableStateOf(false) }
     var showSetup by remember { mutableStateOf(false) }
@@ -25,7 +26,7 @@ fun HomeScreen(
     Scaffold { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding).fillMaxSize()) {
             // Layer 1: Map (Background) - Always present to maintain state
-            MapComposable(mapView = mapView, events = events)
+            MapComposable(mapView = mapView, events = events, clusters = clusters)
             
             // Layer 1.5: White background for Logs (if showing)
             if (showLogs) {

@@ -22,11 +22,23 @@ class MainActivity : ComponentActivity() {
                 permissions[android.Manifest.permission.ACCESS_COARSE_LOCATION] == true
             ) {
                 setupLocationOverlay()
+                
+                // Trigger Hotspot Refresh in Service
+                val intent = android.content.Intent(this, com.example.ashkicker.service.PacerService::class.java).apply {
+                    action = com.example.ashkicker.service.PacerService.ACTION_REFRESH_HOTSPOTS
+                }
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    startForegroundService(intent)
+                } else {
+                    startService(intent)
+                }
             }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        android.util.Log.d("BioPacerDebug", "MainActivity.onCreate STARTED")
+        println("BioPacerDebug: MainActivity.onCreate STARTED")
 
         // OSM Configuration
         Configuration.getInstance().load(applicationContext, PreferenceManager.getDefaultSharedPreferences(applicationContext))
@@ -47,6 +59,11 @@ class MainActivity : ComponentActivity() {
         }
 
         requestPermissions()
+        
+        // Explicitly check if already granted to setup overlay immediately
+        if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            setupLocationOverlay()
+        }
         
         // Start Background Service
         val serviceIntent = android.content.Intent(this, com.example.ashkicker.service.PacerService::class.java)

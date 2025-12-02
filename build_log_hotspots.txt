@@ -1,0 +1,95 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:dataBindingMergeDependencyArtifactsDebug UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:dataBindingGenBaseClassesDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kaptGenerateStubsDebugKotlin UP-TO-DATE
+> Task :app:kaptDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/core/HotspotManager.kt:62:16 Type mismatch: inferred type is List<Cluster> but List<SpatioTemporalCluster> was expected
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/HomeScreen.kt:20:29 Unresolved reference: events
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:17:34 Unresolved reference: PharmacokineticEngine
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:21:20 Unresolved reference: StateFlow
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:21:40 Unresolved reference: _currentCp
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:24:19 Unresolved reference: StateFlow
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:24:97 Unresolved reference: asStateFlow
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:42:24 Unresolved reference: launch
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:43:46 Suspend function 'getClusters' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:53:24 Unresolved reference: launch
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:65:17 Suspend function 'calculateCurrentCp' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:66:36 Suspend function 'delay' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:72:25 Unresolved reference: events
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:74:13 Unresolved reference: _currentCp
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:74:24 Variable expected
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:85:9 Unresolved reference: _currentCp
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:85:20 Variable expected
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:97:24 Unresolved reference: launch
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:99:17 Unresolved reference: fusedLocationClient
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:105:25 Unresolved reference: PreferenceManager
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:107:63 Overload resolution ambiguity: 
+public final operator fun plus(other: Byte): Long defined in kotlin.Long
+public final operator fun plus(other: Double): Double defined in kotlin.Long
+public final operator fun plus(other: Float): Float defined in kotlin.Long
+public final operator fun plus(other: Int): Long defined in kotlin.Long
+public final operator fun plus(other: Long): Long defined in kotlin.Long
+public final operator fun plus(other: Short): Long defined in kotlin.Long
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:113:38 Unresolved reference: latitude
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:114:39 Unresolved reference: longitude
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:120:50 Suspend function 'getAllEventsSnapshot' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:136:40 Suspend function 'updateAll' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:140:36 Suspend function 'insert' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:145:24 Unresolved reference: launch
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:148:36 Unresolved reference: fusedLocationClient
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MainViewModel.kt:150:36 Suspend function 'seedEvents' should be called only from a coroutine or another suspend function
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MapComposable.kt:29:47 Unresolved reference: centerLat
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MapComposable.kt:29:66 Unresolved reference: centerLon
+e: file:///C:/Users/Toph/.gemini/antigravity/scratch/app/src/main/java/com/example/ashkicker/ui/MapComposable.kt:36:52 Unresolved reference: points
+
+> Task :app:compileDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3s
+30 actionable tasks: 2 executed, 28 up-to-date

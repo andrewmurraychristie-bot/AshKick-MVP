@@ -2,6 +2,7 @@
 package com.example.ashkicker.ui;
 
 import com.example.ashkicker.core.DataSeeder;
+import com.example.ashkicker.core.HotspotManager;
 import com.example.ashkicker.core.PharmacokineticEngine;
 import com.example.ashkicker.domain.ProtocolEnforcer;
 import dagger.MembersInjector;
@@ -26,17 +27,21 @@ public final class MainViewModel_MembersInjector implements MembersInjector<Main
 
   private final Provider<DataSeeder> dataSeederProvider;
 
+  private final Provider<HotspotManager> hotspotManagerProvider;
+
   public MainViewModel_MembersInjector(Provider<PharmacokineticEngine> engineProvider,
-      Provider<ProtocolEnforcer> protocolProvider, Provider<DataSeeder> dataSeederProvider) {
+      Provider<ProtocolEnforcer> protocolProvider, Provider<DataSeeder> dataSeederProvider,
+      Provider<HotspotManager> hotspotManagerProvider) {
     this.engineProvider = engineProvider;
     this.protocolProvider = protocolProvider;
     this.dataSeederProvider = dataSeederProvider;
+    this.hotspotManagerProvider = hotspotManagerProvider;
   }
 
   public static MembersInjector<MainViewModel> create(
       Provider<PharmacokineticEngine> engineProvider, Provider<ProtocolEnforcer> protocolProvider,
-      Provider<DataSeeder> dataSeederProvider) {
-    return new MainViewModel_MembersInjector(engineProvider, protocolProvider, dataSeederProvider);
+      Provider<DataSeeder> dataSeederProvider, Provider<HotspotManager> hotspotManagerProvider) {
+    return new MainViewModel_MembersInjector(engineProvider, protocolProvider, dataSeederProvider, hotspotManagerProvider);
   }
 
   @Override
@@ -44,6 +49,7 @@ public final class MainViewModel_MembersInjector implements MembersInjector<Main
     injectEngine(instance, engineProvider.get());
     injectProtocol(instance, protocolProvider.get());
     injectDataSeeder(instance, dataSeederProvider.get());
+    injectHotspotManager(instance, hotspotManagerProvider.get());
   }
 
   @InjectedFieldSignature("com.example.ashkicker.ui.MainViewModel.engine")
@@ -59,5 +65,10 @@ public final class MainViewModel_MembersInjector implements MembersInjector<Main
   @InjectedFieldSignature("com.example.ashkicker.ui.MainViewModel.dataSeeder")
   public static void injectDataSeeder(MainViewModel instance, DataSeeder dataSeeder) {
     instance.dataSeeder = dataSeeder;
+  }
+
+  @InjectedFieldSignature("com.example.ashkicker.ui.MainViewModel.hotspotManager")
+  public static void injectHotspotManager(MainViewModel instance, HotspotManager hotspotManager) {
+    instance.hotspotManager = hotspotManager;
   }
 }

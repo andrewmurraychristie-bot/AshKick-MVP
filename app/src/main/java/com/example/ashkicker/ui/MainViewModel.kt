@@ -15,6 +15,7 @@ import javax.inject.Inject
 import com.example.ashkicker.core.PharmacokineticEngine
 import com.example.ashkicker.domain.ProtocolEnforcer
 import androidx.preference.PreferenceManager
+import com.example.ashkicker.core.Cluster
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
@@ -23,8 +24,9 @@ class MainViewModel @Inject constructor(
 ) : ViewModel() {
 
     @Inject lateinit var engine: PharmacokineticEngine
-    @Inject lateinit var protocol: com.example.ashkicker.domain.ProtocolEnforcer
+    @Inject lateinit var protocol: ProtocolEnforcer
     @Inject lateinit var dataSeeder: com.example.ashkicker.core.DataSeeder
+    @Inject lateinit var hotspotManager: com.example.ashkicker.core.HotspotManager
 
     private val fusedLocationClient = com.google.android.gms.location.LocationServices.getFusedLocationProviderClient(context)
 
@@ -38,18 +40,29 @@ class MainViewModel @Inject constructor(
     private val _currentCp = kotlinx.coroutines.flow.MutableStateFlow(0.0)
     val currentCp: StateFlow<Double> = _currentCp.asStateFlow()
 
+    private val _clusters = kotlinx.coroutines.flow.MutableStateFlow<List<Cluster>>(emptyList())
+    val clusters: StateFlow<List<Cluster>> = _clusters.asStateFlow()
+
     // Time Dilation State
     private var timeDilationFactor = 1.0
     private var virtualTimeOffset = 0L
     private var lastTickTime = System.currentTimeMillis()
     
-    private val sharedPrefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+    private val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context)
 
     init {
         // Restore state
         timeDilationFactor = sharedPrefs.getFloat("debug_time_dilation", 1.0f).toDouble()
         virtualTimeOffset = sharedPrefs.getLong("debug_virtual_offset", 0L)
         startCpTicker()
+        refreshClusters()
+    }
+
+    fun refreshClusters() {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+            val clusters = hotspotManager.getClusters()
+            _clusters.value = clusters
+        }
     }
 
     fun setTimeDilation(factor: Float) {
@@ -65,13 +78,12 @@ class MainViewModel @Inject constructor(
                 if (deltaReal > 0) {
                     val deltaVirtual = (deltaReal * timeDilationFactor).toLong()
                     virtualTimeOffset += (deltaVirtual - deltaReal)
-                    // Save offset periodically (or could do it less often)
                     sharedPrefs.edit().putLong("debug_virtual_offset", virtualTimeOffset).apply()
                 }
                 lastTickTime = now
 
                 calculateCurrentCp()
-                kotlinx.coroutines.delay(100) // Update more frequently for smooth dilation
+                kotlinx.coroutines.delay(100)
             }
         }
     }
@@ -117,32 +129,28 @@ class MainViewModel @Inject constructor(
             var event = EventLog(
                 timestamp = virtualTimestamp,
                 type = type,
-                bioavailabilityScalar = 1.0, // Default, will be modified by protocol
+                bioavailabilityScalar = 1.0, 
                 latitude = location?.latitude,
                 longitude = location?.longitude,
-                secondsFromWeekStart = 0, // Placeholder
-                predictedCpAtEvent = 0.0 // Placeholder
+                secondsFromWeekStart = 0, 
+                predictedCpAtEvent = 0.0 
             )
 
             // Protocol Enforcement
             val history = database.eventLogDao().getAllEventsSnapshot()
-            // UserBioProfile(id, currentKe, mecFloor, cToxCeiling, baselineDailyCapMg, isCalibrationMode)
             val profile = com.example.ashkicker.data.UserBioProfile(
                 currentKe = 0.04, 
-                mecFloor = 10.0, // Placeholder
+                mecFloor = 10.0, 
                 cToxCeiling = 40.0, 
                 baselineDailyCapMg = 20.0, 
                 isCalibrationMode = false
             )
             
-            // 1. Apply Rules to Current Event (e.g. Coffee Penalty)
-            event = protocol.enforceRules(event, history, profile, null) // Cluster is null for now
+            event = protocol.enforceRules(event, history, profile, null)
 
-            // 2. Check for Stacking (Retroactive Penalty)
             val stackedEvents = protocol.checkStacking(event, history)
             if (stackedEvents.isNotEmpty()) {
                 database.eventLogDao().updateAll(stackedEvents)
-                android.util.Log.d("BioPacer", "Applied Stacking Penalty to ${stackedEvents.size} events")
             }
 
             database.eventLogDao().insert(event)
@@ -156,7 +164,7 @@ class MainViewModel @Inject constructor(
                     val location = fusedLocationClient.lastLocation.await()
                     if (location != null) {
                         dataSeeder.seedEvents(location.latitude, location.longitude)
-                        // Force refresh logic if needed, but Flow should handle it
+                        refreshClusters() // Refresh clusters after seeding
                     }
                 }
             } catch (e: Exception) {

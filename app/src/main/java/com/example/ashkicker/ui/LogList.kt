@@ -68,7 +68,7 @@ fun LogItem(event: EventLog) {
             }
             // Debug fields
             Text(
-                text = "PredCp: ${"%.2f".format(event.predictedCpAtEvent)} | Paradox: ${event.paradoxReason}",
+                text = "PredCp: ${"%.2f".format(event.predictedCpAtEvent)} | Paradox: ${event.paradoxReason ?: "None"}",
                 style = MaterialTheme.typography.labelSmall
             )
         }
@@ -78,5 +78,5 @@ fun LogItem(event: EventLog) {
 private fun formatTime(timestamp: Long): String {
     return Instant.ofEpochMilli(timestamp)
         .atZone(ZoneId.systemDefault())
-        .format(DateTimeFormatter.ofPattern("HH:mm"))
+        .format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))
 }

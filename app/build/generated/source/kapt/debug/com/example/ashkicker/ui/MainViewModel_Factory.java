@@ -3,6 +3,7 @@ package com.example.ashkicker.ui;
 
 import android.content.Context;
 import com.example.ashkicker.core.DataSeeder;
+import com.example.ashkicker.core.HotspotManager;
 import com.example.ashkicker.core.PharmacokineticEngine;
 import com.example.ashkicker.data.AppDatabase;
 import com.example.ashkicker.domain.ProtocolEnforcer;
@@ -33,14 +34,18 @@ public final class MainViewModel_Factory implements Factory<MainViewModel> {
 
   private final Provider<DataSeeder> dataSeederProvider;
 
+  private final Provider<HotspotManager> hotspotManagerProvider;
+
   public MainViewModel_Factory(Provider<AppDatabase> databaseProvider,
       Provider<Context> contextProvider, Provider<PharmacokineticEngine> engineProvider,
-      Provider<ProtocolEnforcer> protocolProvider, Provider<DataSeeder> dataSeederProvider) {
+      Provider<ProtocolEnforcer> protocolProvider, Provider<DataSeeder> dataSeederProvider,
+      Provider<HotspotManager> hotspotManagerProvider) {
     this.databaseProvider = databaseProvider;
     this.contextProvider = contextProvider;
     this.engineProvider = engineProvider;
     this.protocolProvider = protocolProvider;
     this.dataSeederProvider = dataSeederProvider;
+    this.hotspotManagerProvider = hotspotManagerProvider;
   }
 
   @Override
@@ -49,13 +54,15 @@ public final class MainViewModel_Factory implements Factory<MainViewModel> {
     MainViewModel_MembersInjector.injectEngine(instance, engineProvider.get());
     MainViewModel_MembersInjector.injectProtocol(instance, protocolProvider.get());
     MainViewModel_MembersInjector.injectDataSeeder(instance, dataSeederProvider.get());
+    MainViewModel_MembersInjector.injectHotspotManager(instance, hotspotManagerProvider.get());
     return instance;
   }
 
   public static MainViewModel_Factory create(Provider<AppDatabase> databaseProvider,
       Provider<Context> contextProvider, Provider<PharmacokineticEngine> engineProvider,
-      Provider<ProtocolEnforcer> protocolProvider, Provider<DataSeeder> dataSeederProvider) {
-    return new MainViewModel_Factory(databaseProvider, contextProvider, engineProvider, protocolProvider, dataSeederProvider);
+      Provider<ProtocolEnforcer> protocolProvider, Provider<DataSeeder> dataSeederProvider,
+      Provider<HotspotManager> hotspotManagerProvider) {
+    return new MainViewModel_Factory(databaseProvider, contextProvider, engineProvider, protocolProvider, dataSeederProvider, hotspotManagerProvider);
   }
 
   public static MainViewModel newInstance(AppDatabase database, Context context) {

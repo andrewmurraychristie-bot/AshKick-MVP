@@ -18,6 +18,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -90,14 +91,27 @@ class PacerService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!isRunning) {
-            // Should be handled in onCreate, but just in case
             isRunning = true
         }
 
-        if (intent?.action == ActivityTransitionReceiver.ACTION_ACTIVITY_TRANSITION) {
-            val type = intent.getIntExtra(ActivityTransitionReceiver.EXTRA_ACTIVITY_TYPE, -1)
-            val transition = intent.getIntExtra(ActivityTransitionReceiver.EXTRA_TRANSITION_TYPE, -1)
-            handleActivityTransition(type, transition)
+        when (intent?.action) {
+            ActivityTransitionReceiver.ACTION_ACTIVITY_TRANSITION -> {
+                val type = intent.getIntExtra(ActivityTransitionReceiver.EXTRA_ACTIVITY_TYPE, -1)
+                val transition = intent.getIntExtra(ActivityTransitionReceiver.EXTRA_TRANSITION_TYPE, -1)
+                handleActivityTransition(type, transition)
+            }
+            ACTION_LOG_EVENT -> {
+                val typeStr = intent.getStringExtra(EXTRA_EVENT_TYPE)
+                if (typeStr != null) {
+                    val type = if (typeStr == "SMOKE") com.example.ashkicker.data.EventType.SMOKE else com.example.ashkicker.data.EventType.NRT
+                    logEvent(type)
+                }
+            }
+            ACTION_REFRESH_HOTSPOTS -> {
+                serviceScope.launch {
+                    hotspotManager.refreshHotspots()
+                }
+            }
         }
         return START_STICKY
     }
@@ -107,6 +121,67 @@ class PacerService : Service() {
             currentActivityType = type
             android.util.Log.d("BioPacerService", "Activity Changed: $type")
         }
+    }
+
+    private fun logEvent(type: com.example.ashkicker.data.EventType) {
+        serviceScope.launch {
+            try {
+                // 1. Get Location
+                var lat: Double? = null
+                var lon: Double? = null
+                
+                if (androidx.core.content.ContextCompat.checkSelfPermission(applicationContext, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    val locationClient = com.google.android.gms.location.LocationServices.getFusedLocationProviderClient(applicationContext)
+                    val location = locationClient.lastLocation.await()
+                    if (location != null) {
+                        lat = location.latitude
+                        lon = location.longitude
+                    }
+                }
+
+                // 2. Prepare Event
+                val sharedPrefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(applicationContext)
+                val virtualOffset = sharedPrefs.getLong("debug_virtual_offset", 0L)
+                val timestamp = System.currentTimeMillis() + virtualOffset
+                
+                // Calculate PredCP (using current snapshot)
+                val snapshot = database.eventLogDao().getAllEventsSnapshot()
+                val currentCp = engine.calculateTotalCp(snapshot, timestamp)
+
+                val event = com.example.ashkicker.data.EventLog(
+                    timestamp = timestamp,
+                    type = type,
+                    bioavailabilityScalar = 1.0,
+                    latitude = lat,
+                    longitude = lon,
+                    secondsFromWeekStart = 0, // TODO: Calc
+                    predictedCpAtEvent = currentCp
+                )
+
+                // 3. Enforce Protocol
+                // Need UserBioProfile
+                val profile = database.bioProfileDao().getProfileSnapshot() ?: com.example.ashkicker.data.UserBioProfile(1, 0.04, 10.0, 25.0, 20.0, false)
+                
+                protocol.enforceRules(event, snapshot, profile, null) // TODO: Cluster
+                protocol.checkStacking(event, snapshot)
+                
+                // 4. Save
+                database.eventLogDao().updateAll(snapshot) // Update past events (stacking)
+                database.eventLogDao().insert(event)
+                
+                // 5. Update Widget immediately
+                updateNotification(engine.calculateTotalCp(snapshot + event, timestamp))
+
+            } catch (e: Exception) {
+                android.util.Log.e("BioPacerService", "Failed to log event", e)
+            }
+        }
+    }
+
+    companion object {
+        const val ACTION_LOG_EVENT = "com.example.ashkicker.ACTION_LOG_EVENT"
+        const val EXTRA_EVENT_TYPE = "com.example.ashkicker.EXTRA_EVENT_TYPE"
+        const val ACTION_REFRESH_HOTSPOTS = "com.example.ashkicker.ACTION_REFRESH_HOTSPOTS"
     }
 
     private fun startForegroundService() {
@@ -130,35 +205,46 @@ class PacerService : Service() {
         startForeground(1, notification)
     }
 
+    private var currentEvents: List<com.example.ashkicker.data.EventLog> = emptyList()
+
     private fun startPacingLoop() {
+        // 1. Data Collector
+        serviceScope.launch {
+            database.eventLogDao().getAllEvents().collect { events ->
+                currentEvents = events
+                android.util.Log.d("BioPacerService", "Events updated: ${events.size}")
+            }
+        }
+
+        // 2. Pacing Ticker
         serviceScope.launch {
             val sharedPrefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(applicationContext)
             isRunning = true
             
-            // Observe events from database
-            database.eventLogDao().getAllEvents().collect { events ->
-                while (isRunning) {
-                    // 1. Get Debug Offset
-                    val virtualOffset = sharedPrefs.getLong("debug_virtual_offset", 0L)
-                    val now = System.currentTimeMillis() + virtualOffset
-                    
-                    android.util.Log.d("BioPacerService", "Calc: Now=$now (Offset=$virtualOffset), Events=${events.size}, Activity=$currentActivityType")
-                    
-                    // 2. Update Engine State
+            while (isRunning) {
+                // 1. Get Debug Offset
+                val virtualOffset = sharedPrefs.getLong("debug_virtual_offset", 0L)
+                val now = System.currentTimeMillis() + virtualOffset
+                
+                // 2. Update Engine State using latest events
+                val events = currentEvents
+                if (events.isNotEmpty()) {
                     val currentCp = engine.calculateTotalCp(events, now)
                     
-                    // 3. Update Notification
+                    // 3. Update Notification & Widget
                     updateNotification(currentCp)
                     
-                    // 4. Dynamic Delay based on Activity
-                    val loopDelay = when (currentActivityType) {
-                        com.google.android.gms.location.DetectedActivity.STILL -> 60000L // 1 minute if still
-                        com.google.android.gms.location.DetectedActivity.IN_VEHICLE -> 30000L // 30s if driving (fast but not too fast)
-                        else -> 10000L // 10s if walking/running (high precision)
-                    }
-                    
-                    delay(loopDelay) 
+                    android.util.Log.d("BioPacerService", "Tick: Now=$now, Cp=$currentCp, Activity=$currentActivityType")
                 }
+
+                // 4. Dynamic Delay based on Activity
+                val loopDelay = when (currentActivityType) {
+                    com.google.android.gms.location.DetectedActivity.STILL -> 60000L
+                    com.google.android.gms.location.DetectedActivity.IN_VEHICLE -> 30000L
+                    else -> 10000L
+                }
+                
+                delay(loopDelay) 
             }
         }
     }
